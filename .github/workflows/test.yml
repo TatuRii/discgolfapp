@@ -2,29 +2,46 @@ name: Test and Lint
 
 on:
   pull_request:
-    branches: [ develop, main ]
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      # Must run before setup-node so `cache: yarn` can find Yarn 4
+      - name: Enable Corepack
+        run: corepack enable
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'yarn' 
+          cache: yarn
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
 
-      - name: Run TypeScript compiler
-        run: yarn tsc
+      - name: Type check
+        run: yarn tsc --noEmit
 
-      - name: Run Linter
+      - name: Lint
         run: yarn lint
 
-      - name: Run Tests
-        run: yarn test
+      - name: Test
+        run: yarn test --ci --coverage --maxWorkers=2
+
+      - name: Expo Doctor
+        run: npx expo-doctor
