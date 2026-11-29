@@ -1,8 +1,9 @@
-import { TextStyle, ViewStyle } from "react-native"
+import { TextStyle, TouchableOpacity, View, ViewStyle } from "react-native"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import { House, Map, CircleUserRound, CircleEllipsis } from "lucide-react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
+import { Text } from "@/components/Text"
 import { HomeScreen } from "@/screens/HomeScreen"
 import { MapScreen } from "@/screens/MapScreen"
 import { MoreScreen } from "@/screens/MoreScreen"
@@ -13,11 +14,14 @@ import type { ThemedStyle } from "@/theme/types"
 export type BottomNavigatorParamList = {
   Home: undefined
   Map: undefined
+  Play: undefined
   Profile: undefined
   More: undefined
 }
 
 const Tab = createBottomTabNavigator<BottomNavigatorParamList>()
+
+const PlaceholderScreen = () => null
 
 export const BottomNavigator = () => {
   const { bottom } = useSafeAreaInsets()
@@ -57,6 +61,32 @@ export const BottomNavigator = () => {
         }}
       />
       <Tab.Screen
+        name="Play"
+        component={PlaceholderScreen}
+        options={{
+          tabBarLabel: () => null,
+          tabBarIcon: () => null,
+          tabBarButton: (props) => (
+            <TouchableOpacity
+              onPress={props.onPress}
+              accessibilityState={props.accessibilityState}
+              activeOpacity={0.85}
+              style={[props.style, themed($playButtonWrapper)]}
+            >
+              <View style={themed($playButtonCircle)}>
+                <Text style={themed($playButtonLabel)}>PLAY{"\n"}DISCGOLF</Text>
+              </View>
+            </TouchableOpacity>
+          ),
+        }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            e.preventDefault()
+            navigation.getParent()?.navigate("CoursePicker")
+          },
+        })}
+      />
+      <Tab.Screen
         name="More"
         component={MoreScreen}
         options={{
@@ -92,4 +122,38 @@ const $tabBarLabel: ThemedStyle<TextStyle> = ({ colors, typography }) => ({
   fontFamily: typography.primary.medium,
   lineHeight: 16,
   color: colors.text,
+})
+
+const $playButtonWrapper: ThemedStyle<ViewStyle> = () => ({
+  justifyContent: "center",
+  alignItems: "center",
+})
+
+const $playButtonCircle: ThemedStyle<ViewStyle> = () => ({
+  width: 100,
+  height: 100,
+  borderRadius: 50,
+  backgroundColor: "#2E9E4C",
+  justifyContent: "center",
+  alignItems: "center",
+  paddingHorizontal: 8,
+  borderWidth: 2,
+  borderColor: "#3DBB5F",
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 6 },
+  shadowOpacity: 0.3,
+  shadowRadius: 8,
+  elevation: 10,
+})
+
+const $playButtonLabel: ThemedStyle<TextStyle> = () => ({
+  color: "white",
+  fontSize: 13.94,
+  fontWeight: "900",
+  textAlign: "center",
+  lineHeight: 16,
+  letterSpacing: 0.3,
+  textShadowColor: "rgba(0, 0, 0, 0.25)",
+  textShadowOffset: { width: 0, height: 1 },
+  textShadowRadius: 2,
 })
