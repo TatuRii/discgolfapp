@@ -11,7 +11,7 @@ import { ThemedStyle } from "@/theme/types"
 
 // Tampere fallback jos sijaintilupa evätään
 const FALLBACK = { latitude: 61.4991, longitude: 23.7871 }
-const SEARCH_RADIUS_DEG = 2.5 // ~250 km, haetaan reilusti
+const SEARCH_RADIUS_DEG = 0.5
 
 interface Course {
   id: string
