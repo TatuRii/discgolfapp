@@ -1,8 +1,9 @@
-import { Text, TextStyle, TouchableOpacity, View, ViewStyle } from "react-native"
+import { TextStyle, TouchableOpacity, View, ViewStyle } from "react-native"
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs"
 import { House, Map, CircleUserRound, CircleEllipsis } from "lucide-react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
+import { Text } from "@/components/Text"
 import { HomeScreen } from "@/screens/HomeScreen"
 import { MapScreen } from "@/screens/MapScreen"
 import { MoreScreen } from "@/screens/MoreScreen"

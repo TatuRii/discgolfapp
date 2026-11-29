@@ -7,7 +7,7 @@ import type { AppStackScreenProps } from "@/navigators/navigationTypes"
 
 interface HomeScreenProps extends AppStackScreenProps<"Home"> {}
 
-export const HomeScreen: FC<HomeScreenProps> = ({ navigation }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ navigation: _navigation }) => {
   return (
     <Screen style={$root} preset="scroll" safeAreaEdges={["top"]}>
       <Text text="Home" preset="heading" />
